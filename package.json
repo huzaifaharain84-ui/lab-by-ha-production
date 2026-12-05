@@ -1,6 +1,7 @@
 {
   "name": "lab-by-ha-production",
   "private": true,
+  "author": "Huzaifah Iftikhar, CEO of TriNova Ecom",
   "version": "1.0.0",
   "type": "module",
   "scripts": {

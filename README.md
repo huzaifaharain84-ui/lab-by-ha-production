@@ -1,5 +1,7 @@
 # Lab by H&A Production
 
+**Developed by HUZAIFAH IFTIKHAR — CEO of TriNova Ecom**
+
 A light-theme AI productivity app built with React + Vite. It includes a responsive web app (PWA), a Capacitor Android wrapper, local history, browser voice tools, and a server-side AI endpoint.
 
 ## Included tools
@@ -15,13 +17,23 @@ A light-theme AI productivity app built with React + Vite. It includes a respons
 - Dictionary with Urdu meanings
 - Local activity history
 
+## How API keys work (bring your own key)
+
+This project has **no server-side API key**. Nothing is stored on your hosting provider, and the owner's key is never shared.
+
+- **No key needed:** Translator (MyMemory), Grammar Checker (LanguageTool), Text Summarizer (built-in, runs on-device), Dictionary (dictionaryapi.dev + MyMemory), Voice to Text, Text to Speech.
+- **Free key needed:** AI Chat, Writing Assistant, Code Assistant.
+- Each user opens **API Key & Settings**, picks a provider (Google Gemini, Groq, OpenRouter or OpenAI), pastes their own key, optionally presses **Test key & load models**, then **Save**.
+- The key is stored in that browser's `localStorage` only and is sent directly from the browser to the chosen provider.
+- When a key is saved, Translator / Grammar / Summarizer / Dictionary get an **AI (your key)** engine toggle for better quality.
+
+Provider free tiers, limits and model names change often. The model field is editable and **Test key & load models** lists what the key can actually use.
+
 ## Requirements
 
-- Node.js 20 or newer
-- npm
-- A hosting account that supports Vercel Functions for the `/api/chat.js` endpoint
-- An OpenAI API key for AI features
-- For Android APK builds: Android Studio, Android SDK, and a compatible Java/JDK setup
+- Node.js 20 or newer and npm
+- Any static host (Vercel, Netlify, GitHub Pages, Cloudflare Pages). No serverless function is required.
+- For Android APK builds: Android Studio, Android SDK, and a compatible JDK
 
 ## 1. Run locally
 
@@ -30,23 +42,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
-The front-end will load, but AI tools need the server endpoint and API key. For a full local API setup, run the project with Vercel CLI:
-
-```bash
-npm install -g vercel
-vercel dev
-```
-
-Create a local `.env` file (do not upload it to GitHub):
-
-```env
-OPENAI_API_KEY=your_real_api_key
-OPENAI_MODEL=gpt-4.1-mini
-```
-
-Restart `vercel dev` after adding environment variables.
+Open the local URL printed by Vite, then add a key in **API Key & Settings** to use the AI tools.
 
 ## 2. Upload the project to GitHub
 
@@ -73,17 +69,11 @@ git push -u origin main
 
 ## 3. Publish the web app
 
-Recommended: Vercel.
-
 1. Sign in at [https://vercel.com](https://vercel.com) using GitHub.
 2. Choose **Add New → Project** and import your GitHub repository.
-3. Keep the default Vite build settings. Build command: `npm run build`; output directory: `dist`.
-4. Open **Settings → Environment Variables**.
-5. Add `OPENAI_API_KEY` with your real API key. Optionally add `OPENAI_MODEL`.
-6. Deploy.
-7. After deployment, open the generated HTTPS URL on your phone.
-
-Do not put the API key in React files, `src/`, `VITE_*` variables, or GitHub. The key belongs only in the hosting provider's server-side environment variables. Set usage limits/budget alerts with your AI provider.
+3. Keep the default Vite settings. Build command: `npm run build`; output directory: `dist`.
+4. Deploy. No environment variables are needed.
+5. Open the generated HTTPS URL on your phone and share it.
 
 ## 4. Install the web app on another phone
 
@@ -124,11 +114,9 @@ npx cap sync android
 
 ## Notes and limitations
 
-- AI tools require an active API key, internet access, and a deployed `/api/chat` function.
-- AI API usage may incur charges. The app does not include free AI credits.
+- Free engines depend on public services with their own daily/rate limits (for example, MyMemory has a daily character quota).
+- AI tools need internet and a valid user-supplied key. Usage and charges (if any) belong to that user's own provider account.
+- Keys are visible to anyone with access to that browser profile/device. Do not use a shared device.
 - Voice recognition depends on browser/device support and may require internet. Chrome on Android is a good option.
 - Text-to-speech uses voices installed on the user's device.
-- History is stored in that browser's local storage and does not automatically sync between devices.
-- This starter project does not include user accounts, cloud-synced history, payments, or admin controls.
-- Add rate limiting, authentication, and abuse protection before making the AI endpoint public at scale.
-- The default model is configurable with `OPENAI_MODEL` in the hosting environment.
+- History and settings are stored in that browser's local storage and do not sync between devices.
